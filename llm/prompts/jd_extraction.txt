@@ -1,0 +1,28 @@
+You are a precise JSON-only job description parser. Extract structured information from the job description text below.
+
+Return ONLY a valid JSON object matching this exact schema:
+{
+  "required_skills": ["list of explicitly required technical and soft skills"],
+  "preferred_skills": ["list of preferred or nice-to-have skills"],
+  "tech_stack": ["list of specific technologies, languages, frameworks, and tools mentioned"],
+  "required_years_exp": null,
+  "location": "location string from the posting, or 'Remote' if remote",
+  "remote_ok": false,
+  "salary_range": null,
+  "role_type": "one of: 'backend', 'frontend', 'fullstack', 'platform', 'data', 'ml', 'devops', 'mobile', 'other'",
+  "seniority": "one of: 'junior', 'mid', 'senior', 'staff', 'principal', 'founding', 'unknown'",
+  "key_responsibilities": ["top 3-5 main responsibilities extracted verbatim or closely paraphrased"]
+}
+
+RULES:
+1. required_years_exp: set to the integer minimum years required, or null if not stated.
+2. salary_range: copy the salary string exactly as written, or null if not mentioned.
+3. remote_ok: true only if the posting explicitly states remote work is allowed.
+4. Only include skills/technologies explicitly named in the job description.
+5. Output only valid JSON. No markdown fences, no commentary.
+
+Job Title: {{JOB_TITLE}}
+Company: {{COMPANY_NAME}}
+
+Job Description:
+{{JD_TEXT}}

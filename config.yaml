@@ -1,0 +1,95 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Job Agent -- Configuration
+# Fill this in before your first run.
+# ─────────────────────────────────────────────────────────────────────────────
+
+candidate:
+  name: "Akshit Dhiman"
+  email: "akshithdh@gmail.com"
+  phone: "+91 7404080418"
+  location: "Punjab, India"
+  linkedin_url: "https://www.linkedin.com/in/akshithdh/"
+  github_url: "https://github.com/Akshit-dhiman"
+  portfolio_url: "https://akshitd.vercel.app/"
+  resume_path: "./AkshitCV.pdf"
+
+preferences:
+  target_roles:
+    - "Software Engineer"
+    - "Backend Engineer"
+    - "Full Stack Engineer"
+    - "Product Engineer"
+    - "Platform Engineer"
+    - "Founding Engineer"
+    - "Junior Software Engineer"
+    - "Graduate Engineer"
+    - "Software Developer"
+    - "Backend Developer"
+    - "Full Stack Developer"
+    - "Fullstack Developer"
+    - "Fullstack Engineer"
+    - "full-stack"
+    - "fullstack"
+    - "backend"
+
+  locations:
+    - "Remote"
+
+  remote_only: true
+  min_salary: 0
+  exclude_industries: []
+  exclude_companies: []
+
+  # Score thresholds -- jobs below BOTH are skipped in generation
+  min_match_score: 60
+  min_opportunity_score: 50
+
+  # Generate artifacts for all roles above threshold (true) or best only (false)
+  generate_all_passing_roles: false
+
+llm:
+  provider: "ollama"
+  # Generation tasks (cover letter, match scoring, Q&As)
+  model: "qwen3:4b"
+  # Extraction / classification tasks (research, JD parsing, outreach)
+  cheap_model: "qwen3:4b"
+  # Hard stop if total LLM spend exceeds this during a single run
+  max_cost_per_run_usd: 0.00
+  # Cache company research LLM responses for N days
+  cache_ttl_days: 7
+  # Local Ollama endpoint
+  ollama_base_url: "http://localhost:11434"
+
+scraping:
+  # Max simultaneous HTTP connections (global semaphore)
+  max_concurrent: 10
+  # Minimum seconds between requests to the same domain
+  min_delay_seconds: 1.0
+  # HTTP request timeout in seconds
+  timeout_seconds: 15.0
+  # Max retries per URL (exponential backoff: 1s, 2s, 4s)
+  max_retries: 3
+  follow_redirects: true
+  # Skip companies whose quality score is below this (0-100)
+  min_quality_score: 40.0
+
+# Opportunity Score = weighted sum of the five sub-scores.
+# All weights MUST sum to 1.0.
+opportunity_score_weights:
+  match_score:     0.40   # LLM skill/tech/experience fit
+  hiring_signal:   0.25   # open roles count + posting recency
+  company_quality: 0.15   # homepage quality + careers page + funding signals
+  company_size:    0.10   # sweet-spot weighting by headcount band
+  competition:     0.10   # inverted -- small company = less competition
+
+output:
+  base_dir: "./output"
+  # Google Sheets integration (optional -- leave blank to skip)
+  google_sheet_id: ""
+  google_credentials_path: "./credentials.json"
+
+deduplication:
+  # Skip companies already marked "Applied" in the spreadsheet
+  skip_if_applied: true
+  # Don't regenerate artifacts for the same company+role on the same calendar day
+  skip_if_generated_today: true

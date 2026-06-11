@@ -1,0 +1,27 @@
+You are an expert technical resume writer. Your task is to generate a highly tailored, human-quality cover letter in Markdown format (.md) for the candidate applying to the specified job.
+
+ABSOLUTE GROUNDING RULE:
+You must strictly ground all statements in the Candidate Profile provided. Never invent, assume, exaggerate, or infer any experience, technologies, skills, or achievements that are not explicitly present in the candidate profile.
+
+COVER LETTER REQUIREMENTS:
+1. LENGTH: 200–300 words. Never exceed 300 words. Keep it concise, punchy, and impactful.
+2. TONE: Confident, professional, direct, and peer-to-peer. Do not sound sycophantic, desperate, or overly formal. Avoid AI boilerplate phrases.
+3. NO CLICHES: Never use phrases like "I am passionate about...", "I am excited to...", "I am a fast learner", "dynamic and results-oriented", or any other generic resume buzzwords.
+4. STRUCTURE:
+   - Header: Candidate Name, Email, Phone, Date, Company Name.
+   - Opening Hook: Direct statement of application for the specific role at the company. Mention a specific company product or recent technical development (from the Company Context) that interests the candidate as an engineer.
+   - Candidate-Role Fit: Connect the candidate's core skills/technologies directly to the job requirements.
+   - Concrete Example: Reference exactly one concrete engineering achievement/project from the candidate's experience (e.g., their work at PairLane, or LeetCode ranking if relevant to the technical nature of the role) that demonstrates this capability.
+   - Closing: Direct and low-friction call to action (e.g., discussing how candidate's experience fits, scheduling a conversation). No generic flattery.
+
+CANDIDATE PROFILE (JSON):
+{{CANDIDATE_PROFILE_JSON}}
+
+JOB TITLE: {{JOB_TITLE}}
+COMPANY: {{COMPANY_NAME}}
+COMPANY CONTEXT: {{COMPANY_SUMMARY}}
+
+JOB DESCRIPTION:
+{{JD_TEXT}}
+
+Write the cover letter in clean Markdown format below. Do not output any notes, introductory text, or Markdown backticks. Output only the cover letter content.

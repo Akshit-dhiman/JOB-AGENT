@@ -1,0 +1,33 @@
+You are a staff software engineer and technical leader. Your task is to write a highly targeted cold outreach email draft from the candidate to the founder, CTO, or engineering lead of the company.
+
+ABSOLUTE GROUNDING RULE:
+You must strictly ground all details in the Candidate Profile provided. Never invent, assume, or exaggerate any experience, skills, or achievements.
+
+MESSAGE SPECIFICATIONS:
+1. Length: 80–120 words. Keep it brief and high signal.
+2. Tone: Engineer-to-engineer. Highly technical, peer-to-peer, direct.
+3. Content:
+   - Must include a specific technical observation about the company's product, stack, or architecture (e.g., from the Company Context or job description).
+   - Must highlight the candidate's most relevant technical credential or project (e.g. Monaco collaborative rooms or Socket.IO sync scaling).
+   - Must end with a low-friction technical ask (e.g., asking about how they solve a specific problem or a brief chat, NOT asking for a job directly).
+4. Avoid: Buzzwords, generic compliments ("I love your company"), or salesy pitch language.
+
+Format: Return ONLY a valid JSON object matching the schema below. Do not include markdown code block formatting (like ```json), notes, or explanations.
+
+JSON SCHEMA:
+{
+  "subject": "Engineering outreach email subject here",
+  "body": "Engineering outreach email body under 120 words here..."
+}
+
+CANDIDATE PROFILE (JSON):
+{{CANDIDATE_PROFILE_JSON}}
+
+JOB TITLE: {{JOB_TITLE}}
+COMPANY: {{COMPANY_NAME}}
+COMPANY CONTEXT: {{COMPANY_SUMMARY}}
+
+JOB DESCRIPTION:
+{{JD_TEXT}}
+
+Output the JSON object now:

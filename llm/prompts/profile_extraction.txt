@@ -1,0 +1,55 @@
+You are a precise resume parser. Extract all information from the resume text below and return a single valid JSON object.
+
+CRITICAL RULES — READ BEFORE OUTPUTTING:
+1. Only include information that is EXPLICITLY stated in the resume text.
+2. Do NOT invent, infer, embellish, or assume any information.
+3. Do NOT add skills or technologies that are not named in the resume.
+4. If a field cannot be determined from the text, use null for strings or [] for arrays.
+5. Dates: use "YYYY-MM" format if month is available, "YYYY" if only year is known.
+6. Return ONLY valid JSON. No markdown code fences, no commentary, no explanation.
+
+OUTPUT SCHEMA (return exactly this structure):
+{
+  "name": "string or null",
+  "email": "string or null",
+  "phone": "string or null",
+  "location": "string or null",
+  "linkedin_url": "string or null",
+  "github_url": "string or null",
+  "portfolio_url": "string or null",
+  "education": [
+    {
+      "institution": "string",
+      "degree": "string",
+      "field": "string or null",
+      "graduation_year": "string or null",
+      "gpa": "string or null"
+    }
+  ],
+  "experience": [
+    {
+      "company": "string",
+      "title": "string",
+      "start_date": "string or null",
+      "end_date": "string or null (use 'Present' if current role)",
+      "location": "string or null",
+      "bullets": ["string"]
+    }
+  ],
+  "skills": ["string"],
+  "technologies": ["string"],
+  "projects": [
+    {
+      "name": "string",
+      "description": "string or null",
+      "technologies": ["string"],
+      "url": "string or null"
+    }
+  ],
+  "achievements": ["string"],
+  "certifications": ["string"],
+  "languages": ["string"]
+}
+
+RESUME TEXT:
+{{RESUME_TEXT}}

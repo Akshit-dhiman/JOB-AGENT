@@ -1,0 +1,49 @@
+# Environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# State & Data
+data/agent.db
+data/candidate_profile.json
+
+# Secrets
+credentials.json
+token.json
+service_account.json
+
+# Generated output
+output/
+logs/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Personal Files
+AkshitCV.pdf
+companies.xlsx
+india_b2b_saas_100.xlsx
+
+# Local Databases
+*.db
+*.sqlite
+*.sqlite3
+
+
+data/
+scratch/
+
